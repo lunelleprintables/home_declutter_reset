@@ -61,6 +61,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 88px; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -115,7 +116,7 @@ p { margin: 0; }
   border: 1px solid var(--line); box-shadow: var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover { box-shadow: var(--shadow-hover); }
+/* static cards stay flat on hover to avoid dead clicks */
 
 /* Header */
 header.top {
@@ -281,6 +282,27 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
   .hero-mascot { right: 0; bottom: -14px; width: 110px; }
   .hero-float-pill { left: 0; bottom: 12px; }
 }
+
+.author-note-box {
+  background: #FEF7EB; border: 1px dashed #E0A93E; border-radius: 14px;
+  padding: 12px 15px; font-size: 0.9rem; color: var(--ink); margin-bottom: 1rem; line-height: 1.5;
+}
+.trust-micro {
+  font-size: 0.82rem; color: var(--ink-sub); text-align: center; margin-top: 0.65rem; line-height: 1.45;
+}
+.mobile-sticky-bar { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 78px; }
+  .hero-float-pill, .hero-mascot { display: none !important; }
+  .mobile-sticky-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
+    background: rgba(254, 247, 235, 0.97); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); padding: 10px 16px;
+    box-shadow: 0 -6px 20px rgba(76, 53, 80, 0.10);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -322,8 +344,8 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
         </p>
         <div class="hero-actions">
           <a href="#pricing" class="btn" data-cta-block="hero_buy" data-cta-product="home_declutter_reset">Get Home Reset &middot; $8</a>
-          <a href="#demo" class="btn ghost" data-cta-block="hero_demo" data-cta-product="home_declutter_reset">Try the 5-Min vs 15-Min Demo</a>
         </div>
+        <p style="font-size:0.84rem;color:var(--ink-sub);margin-top:0.6rem;">Instant US Letter + A4 PDF &middot; Secure checkout via Lava.top (PayPal &amp; Cards) &middot; 14-day refund</p>
         <div class="hero-trust">
           <span>Instant PDF Download</span>
           <span>US Letter + A4 Included</span>
@@ -475,76 +497,6 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
   </div>
 </section>
 
-<section class="demo" id="demo">
-  <div class="wrap">
-    <div class="sec-header">
-      <span class="pill-badge launch">Interactive Mini-Tool</span>
-      <h2 style="margin-top:0.75rem;">Try the 5-Min vs 15-Min Room Reset</h2>
-      <div class="gold-pill center"></div>
-      <p class="lead">Pick your energy mode and a room below to test how the checklist removes decision paralysis.</p>
-    </div>
-
-    <div class="demo-shell">
-      <div class="demo-controls">
-        <div class="mode-group">
-          <button class="demo-btn mode-active" onclick="setDemoMode('fast5', this)">5-Min Anti-Snowball</button>
-          <button class="demo-btn" onclick="setDemoMode('std15', this)">15-Min Standard Reset</button>
-          <button class="demo-btn" onclick="setDemoMode('guests20', this)">20-Min Guests Panic</button>
-        </div>
-        <div class="room-group" id="roomButtons">
-          <button class="demo-btn active" onclick="setDemoRoom('kitchen', this)">Kitchen</button>
-          <button class="demo-btn" onclick="setDemoRoom('bath', this)">Bathroom</button>
-          <button class="demo-btn" onclick="setDemoRoom('bed', this)">Bedroom</button>
-          <button class="demo-btn" onclick="setDemoRoom('living', this)">Living Room</button>
-          <button class="demo-btn" onclick="setDemoRoom('entry', this)">Entry &amp; Desk</button>
-          <button class="demo-btn" onclick="setDemoRoom('kids', this)">Kids' Space</button>
-        </div>
-      </div>
-
-      <div class="demo-body">
-        <div class="demo-tasks">
-          <h3 id="demoTitle" style="margin-bottom:0.75rem;">Kitchen &middot; 5-Min Anti-Snowball</h3>
-          <div id="demoTaskList"></div>
-        </div>
-        <div class="timer-card">
-          <span class="pill-badge teal">Gentle Visual Timer</span>
-          <div class="timer-display" id="timerDisplay">05:00</div>
-          <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
-            <button class="btn small" onclick="toggleTimer()" id="timerToggleBtn">Start Timer</button>
-            <button class="btn small ghost" onclick="resetTimer()">Reset</button>
-          </div>
-          <p style="font-size:0.84rem;color:var(--ink-sub);margin-top:0.85rem;">When the timer ends, you stop. No guilt.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="inside">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2>All 12 printable pages included</h2>
-      <div class="gold-pill center"></div>
-      <p class="lead">Every page fills the full sheet cleanly with generous writing space in both US Letter and A4.</p>
-    </div>
-
-    <div class="pages-grid">
-      <div class="page-item"><div><span class="page-num">Page 01</span><h4>Cover &amp; System Overview</h4><p>Clean title page with 3-Level Baseline, 15-Min Rotation, and Shared Ownership summary.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 02</span><h4>The Anti-Snowball Rule</h4><p>3 capacity levels + space for your 4 true non-negotiables and officially released tasks.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 03</span><h4>Anti-Snowball Weekly Rotation</h4><p>Monday to Sunday 15-minute zones plus a Good-Enough Shortcuts box.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 04</span><h4>Kitchen &amp; Dining</h4><p>5-Min survival vs 15-Min standard reset + safe meal staples and shortcuts.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 05</span><h4>Bathroom &amp; Laundry Zone</h4><p>Fast sink/towel reset vs 15-min clean + supplies restock and laundry notes.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 06</span><h4>Bedroom &amp; Sleep Sanctuary</h4><p>Protect rest without hotel-style bed making + sensory sleep comfort notes.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 07</span><h4>Living Room &amp; Shared Space</h4><p>1-basket sweep, clear walking paths, and visual clutter drop zones.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 08</span><h4>Entryway, Desk &amp; Paper Drop</h4><p>Stop losing keys, bags, and school/work papers with a Launchpad checklist.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 09</span><h4>Kids' Space &amp; Study Corner</h4><p>Big-bin systems neurodivergent kids can actually follow without micro-sorting.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 10</span><h4>20-Minute Guests Reset</h4><p>Emergency 5-minute blocks + off-limits rooms and hosting shortcuts.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 11</span><h4>No-Paralysis Declutter</h4><p>1 shelf or 1 drawer only: Keep, Donate, Trash, or 30-day Quarantine Box.</p></div></div>
-      <div class="page-item"><div><span class="page-num">Page 12</span><h4>Shared Home &amp; Master Map</h4><p>Visible family ownership table + Where Things Live map for keys, meds, and chargers.</p></div></div>
-    </div>
-  </div>
-</section>
-
 <section id="pricing">
   <div class="wrap">
     <div class="pricing-grid">
@@ -562,9 +514,11 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
             <li>No-Paralysis Declutter Log + Shared Family Ownership Map</li>
           </ul>
         </div>
+        <div class="author-note-box"><strong>Note from Lunelle (AuDHD mom of an 11yo):</strong> You do not need to use all 12 pages. Print just Page 4 for your kitchen, tape it to the fridge, and ignore the rest.</div>
         <a href="https://app.lava.top/products/1d5eb88e-5d05-4228-b5de-27291fd82820?utm_source=home_declutter_landing&utm_medium=landing&utm_campaign=pricing_main&utm_content=home_declutter_reset" id="cta-buy-lava" target="_blank" rel="noopener" class="btn" style="width:100%;" data-cta-block="pricing_main_lava" data-cta-product="home_declutter_reset">
           Get Home &amp; Declutter Reset &middot; $8.00
         </a>
+        <p class="trust-micro">Instant US Letter + A4 PDF download &middot; Secure checkout via our partner Lava.top (PayPal Buyer Protection &amp; Cards) &middot; 14-day gentle refund</p>
         <div class="combo-banner">
           <div>
             <div class="combo-title">Daily System Bundle (5 Planners + 36 Cards)</div>
@@ -574,7 +528,7 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
         </div>
       </div>
 
-      <div class="side-card">
+      <div class="side-card" style="align-self:start;">
         <div>
           <span class="pill-badge teal">Start Free First</span>
           <h3 style="margin-top:0.75rem;">Want to test our High-Load AuDHD style for free?</h3>
@@ -648,6 +602,78 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
   </div>
 </section>
 
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="sec-header">
+      <span class="pill-badge launch">Interactive Mini-Tool</span>
+      <h2 style="margin-top:0.75rem;">Try the 5-Min vs 15-Min Room Reset</h2>
+      <div class="gold-pill center"></div>
+      <p class="lead">Pick your energy mode and a room below to test how the checklist removes decision paralysis.</p>
+    </div>
+
+    <div class="demo-shell">
+      <div class="demo-controls">
+        <div class="mode-group">
+          <button class="demo-btn mode-active" onclick="setDemoMode('fast5', this)">5-Min Anti-Snowball</button>
+          <button class="demo-btn" onclick="setDemoMode('std15', this)">15-Min Standard Reset</button>
+          <button class="demo-btn" onclick="setDemoMode('guests20', this)">20-Min Guests Panic</button>
+        </div>
+        <div class="room-group" id="roomButtons">
+          <button class="demo-btn active" onclick="setDemoRoom('kitchen', this)">Kitchen</button>
+          <button class="demo-btn" onclick="setDemoRoom('bath', this)">Bathroom</button>
+          <button class="demo-btn" onclick="setDemoRoom('bed', this)">Bedroom</button>
+          <button class="demo-btn" onclick="setDemoRoom('living', this)">Living Room</button>
+          <button class="demo-btn" onclick="setDemoRoom('entry', this)">Entry &amp; Desk</button>
+          <button class="demo-btn" onclick="setDemoRoom('kids', this)">Kids' Space</button>
+        </div>
+      </div>
+
+      <div class="demo-body">
+        <div class="demo-tasks">
+          <h3 id="demoTitle" style="margin-bottom:0.75rem;">Kitchen &middot; 5-Min Anti-Snowball</h3>
+          <div id="demoTaskList"></div>
+        </div>
+        <div class="timer-card">
+          <span class="pill-badge teal">Gentle Visual Timer</span>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+            <button class="btn small" onclick="toggleTimer()" id="timerToggleBtn">Start Timer</button>
+            <button class="btn small ghost" onclick="resetTimer()">Reset</button>
+          </div>
+          <p style="font-size:0.84rem;color:var(--ink-sub);margin-top:0.85rem;">When the timer ends, you stop. No guilt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-header">
+      <h2>All 12 printable pages included</h2>
+      <div class="gold-pill center"></div>
+      <p class="lead">Every page fills the full sheet cleanly with generous writing space in both US Letter and A4.</p>
+    </div>
+
+    <div class="pages-grid">
+      <div class="page-item"><div><span class="page-num">Page 01</span><h4>Cover &amp; System Overview</h4><p>Clean title page with 3-Level Baseline, 15-Min Rotation, and Shared Ownership summary.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 02</span><h4>The Anti-Snowball Rule</h4><p>3 capacity levels + space for your 4 true non-negotiables and officially released tasks.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 03</span><h4>Anti-Snowball Weekly Rotation</h4><p>Monday to Sunday 15-minute zones plus a Good-Enough Shortcuts box.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 04</span><h4>Kitchen &amp; Dining</h4><p>5-Min survival vs 15-Min standard reset + safe meal staples and shortcuts.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 05</span><h4>Bathroom &amp; Laundry Zone</h4><p>Fast sink/towel reset vs 15-min clean + supplies restock and laundry notes.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 06</span><h4>Bedroom &amp; Sleep Sanctuary</h4><p>Protect rest without hotel-style bed making + sensory sleep comfort notes.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 07</span><h4>Living Room &amp; Shared Space</h4><p>1-basket sweep, clear walking paths, and visual clutter drop zones.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 08</span><h4>Entryway, Desk &amp; Paper Drop</h4><p>Stop losing keys, bags, and school/work papers with a Launchpad checklist.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 09</span><h4>Kids' Space &amp; Study Corner</h4><p>Big-bin systems neurodivergent kids can actually follow without micro-sorting.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 10</span><h4>20-Minute Guests Reset</h4><p>Emergency 5-minute blocks + off-limits rooms and hosting shortcuts.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 11</span><h4>No-Paralysis Declutter</h4><p>1 shelf or 1 drawer only: Keep, Donate, Trash, or 30-day Quarantine Box.</p></div></div>
+      <div class="page-item"><div><span class="page-num">Page 12</span><h4>Shared Home &amp; Master Map</h4><p>Visible family ownership table + Where Things Live map for keys, meds, and chargers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+
+
 <section id="faq">
   <div class="wrap">
     <div class="sec-header">
@@ -698,7 +724,8 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-bet
 const CHECKOUT_URLS = {
   lava: "https://app.lava.top/products/1d5eb88e-5d05-4228-b5de-27291fd82820?utm_source=home_declutter_landing&utm_medium=landing&utm_campaign=pricing_main&utm_content=home_declutter_reset"
 };
-document.getElementById("cta-buy-lava").href = CHECKOUT_URLS.lava;
+const lavaBtn = document.getElementById("cta-buy-lava");
+if (lavaBtn) lavaBtn.href = CHECKOUT_URLS.lava;
 
 function switchTab(idx, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -889,5 +916,9 @@ renderDemo();
   }, true);
 })();
 </script>
+<div class="mobile-sticky-bar">
+  <div><strong style="color:var(--ink);font-size:0.95rem;">Home &amp; Declutter Reset</strong><div style="font-size:0.78rem;color:var(--ink-sub);">$8 &middot; PayPal &amp; Cards (Lava.top)</div></div>
+  <a href="https://app.lava.top/products/1d5eb88e-5d05-4228-b5de-27291fd82820?utm_source=home_declutter_landing&utm_medium=landing&utm_campaign=mobile_sticky&utm_content=home_declutter_reset" target="_blank" rel="noopener" class="btn small">Get Kit &middot; $8</a>
+</div>
 </body>
 </html>
