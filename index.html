@@ -137,7 +137,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
   border-radius: 999px; border: 1px solid rgba(76, 53, 80, 0.08);
 }
 .nav-link { font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); padding: 6px 13px; border-radius: 999px; white-space: nowrap; transition: all 0.18s ease; }
-.nav-link:hover { color: var(--teal-dark); background: rgba(43, 142, 141, 0.08); }
+.nav-link:hover, .nav-link.is-active { color: var(--teal-dark); background: rgba(43, 142, 141, 0.08); }
 
 /* Hero */
 section.hero { padding: 3.2rem 0 4.5rem; position: relative; overflow: hidden; }
@@ -899,5 +899,6 @@ renderDemo();
   <div><strong style="color:var(--ink);font-size:0.95rem;">Home &amp; Declutter Reset</strong><div style="font-size:0.78rem;color:var(--ink-sub);">$8 &middot; PayPal &amp; Cards (Lava.top)</div></div>
   <a href="https://app.lava.top/products/1d5eb88e-5d05-4228-b5de-27291fd82820?utm_source=home_declutter_landing&utm_medium=landing&utm_campaign=mobile_sticky&utm_content=home_declutter_reset" target="_blank" rel="noopener" class="btn small">Get Kit &middot; $8</a>
 </div>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));ls.forEach(function(a){a.addEventListener('click',function(){ls.forEach(function(x){x.classList.remove('is-active');});a.classList.add('is-active');});});})();</script>
 </body>
 </html>
